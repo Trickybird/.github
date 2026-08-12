@@ -1,43 +1,23 @@
-## TrickyBird
-
 A web proxy. It opens a site in an ordinary browser tab, and it says where it does not work.
 
-Routing your browsing through somebody else's machine is something you should be able to check
-rather than be asked to trust. Most of what follows is about how you check it.
+Routing your browsing through someone else's machine is something you should be able to check
+instead of being asked to trust. So:
 
-### What you can check yourself
-
-- The [status page](https://trickybird.com/status) reports per site, written by a suite that opens
-  those sites rather than by whoever is feeling optimistic that week. Where video plays but signing
-  in does not, it says exactly that.
-- The [leak test](https://trickybird.com/proof) runs in your own browser. The address of the site you
-  open never appears in your URL bar or on the page you see, and that page is where you confirm it.
+- The [status page](https://trickybird.com/status?utm_source=github&utm_medium=referral&utm_campaign=org-profile) is written by a suite that opens those sites.
+  Where video plays but signing in does not, it says so.
+- The [leak test](https://trickybird.com/proof?utm_source=github&utm_medium=referral&utm_campaign=org-profile) runs in your own browser.
 - The [extension](https://github.com/Trickybird/chrome-extension) is here in full, and the archive it
-  ships can be rebuilt from this source byte for byte. It asks for access to no site at all, which
-  falls out of how its rules are built: Chrome requires host access for two actions, and it uses
-  neither.
+  ships rebuilds from that source byte for byte. It asks for access to no site at all.
 
-### What we build
+Behind those is a rewriting proxy: it serves a site through our own domain and carries applications
+rather than pages (video, WebSocket traffic, apps that never do a full navigation). That part is
+closed, and deliberately. Its rewriting rules and the addresses it answers on are the first thing
+worth reading for anyone who wants to block it, and publishing them spends the only asymmetry we
+have. The extension is the opposite case: it already ships to every user as readable source, so
+closing it would hide the one thing worth checking, which is what it asks your browser for.
 
-The proxy serves a site through our own domain, rewriting HTML, CSS and JavaScript as they pass and
-injecting a Service Worker. It carries applications rather than pages: video, WebSocket traffic, and
-single-page apps that never do a full navigation. Around it sit the console people use, the suite
-that keeps the status page honest, and the infrastructure that keeps more than one gateway answering.
-
-How completely a given site works varies by site, and some of it is still partial. That is the
-honest state of rewriting live applications, and the status page is where it is written down.
-
-### Why only the extension is open
-
-What a rewriting proxy is worth to the people who block it is its rewriting rules and the list of
-addresses it answers on. Publishing those buys a reader nothing they cannot get by using the product,
-and spends the only asymmetry we have. The extension is the opposite case: it already ships to every
-user as readable source, so keeping it closed would protect nothing while hiding the one thing worth
-checking, which is what it asks your browser for.
-
-### Contact
-
-[Support](https://trickybird.com/support) ·
-[Privacy](https://trickybird.com/privacy) ·
-[Terms](https://trickybird.com/terms) ·
+[trickybird.com](https://trickybird.com/?utm_source=github&utm_medium=referral&utm_campaign=org-profile) ·
+[Support](https://trickybird.com/support?utm_source=github&utm_medium=referral&utm_campaign=org-profile) ·
+[Privacy](https://trickybird.com/privacy?utm_source=github&utm_medium=referral&utm_campaign=org-profile) ·
+[Terms](https://trickybird.com/terms?utm_source=github&utm_medium=referral&utm_campaign=org-profile) ·
 Security reports to security@trickybird.com
